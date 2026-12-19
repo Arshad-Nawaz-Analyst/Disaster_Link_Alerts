@@ -161,6 +161,22 @@ def send_telegram(text):
         return False, "Not sent. Check token, chat ID and internet, then retry"
 
 
+def send_telegram_voice(audio):
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not (token and chat):
+        return "Demo mode: Telegram is not set up, so nothing was sent."
+    for method, field in (("sendVoice", "voice"), ("sendAudio", "audio")):
+        try:
+            requests.post(f"https://api.telegram.org/bot{token}/{method}",
+                          data={"chat_id": chat, "caption": "EXERCISE / مشق"},
+                          files={field: ("alert.mp3", audio, "audio/mpeg")},
+                          timeout=30).raise_for_status()
+            return "Voice message sent to Telegram."
+        except requests.RequestException:
+            continue  # try the next method; never print the error (it holds the token)
+    return "Voice not sent. Check token, chat ID and internet, then retry."
+
+
 def audit(operator, action, level, en, ur):
     with open("audit_log.csv", "a", newline="", encoding="utf-8-sig") as f:
         csv.writer(f).writerow([datetime.now(PKT).isoformat(timespec="seconds"),
@@ -329,6 +345,10 @@ if S.alert:
     if A.get("audio"):
         st.audio(A["audio"], format="audio/mp3")
         st.download_button("Download voice (MP3)", A["audio"], f"alert-{A['id']}.mp3", "audio/mpeg")
+        if st.button("Send voice to Telegram", disabled=not (A.get("cap") and operator.strip())):
+            result = send_telegram_voice(A["audio"])
+            audit(operator, result, A["level"], en, ur)
+            st.info(result)
 
 with st.expander("Satellite bandwidth"):
     sample = {"seq": 1, "rain": 55.0, "up": 3.1, "village": 1.7}
