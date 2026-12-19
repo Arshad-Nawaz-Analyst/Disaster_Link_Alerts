@@ -1,0 +1,5 @@
+# Never commit secrets or runtime logs
+.streamlit/secrets.toml
+.env
+audit_log.csv
+__pycache__/
