@@ -19,11 +19,12 @@ To find the chat ID, send your bot a message, open
 Never commit keys to GitHub.
 
 ## Try this demo
-1. Enter an operator name in the sidebar.
-2. Click **Next reading** and approve alerts as the level rises.
-3. Turn off **Ground network** to switch to satellite.
-4. At reading 5 the village gauge fails; the app warns you.
-5. Continue until two calm readings produce the all clear.
+1.Password of app at streamlit is : Areeba123
+2. Enter an operator name in the sidebar.
+3. Click **Next reading** and approve alerts as the level rises.
+4. Turn off **Ground network** to switch to satellite.
+5. At reading 5 the village gauge fails; the app warns you.
+6. Continue until two calm readings produce the all clear.
 
 Approved alerts can be downloaded as CAP 1.2 files (marked Exercise).
 Decisions are saved in `audit_log.csv`.
